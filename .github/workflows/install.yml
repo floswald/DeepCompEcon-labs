@@ -1,0 +1,35 @@
+# The installation, as students do it, on the three systems they use.
+name: Install
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install uv (Windows)
+        if: runner.os == 'Windows'
+        run: |
+          powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+          "$env:USERPROFILE\.local\bin" >> $env:GITHUB_PATH
+      - name: Install uv (Mac, Linux)
+        if: runner.os != 'Windows'
+        run: |
+          curl -LsSf https://astral.sh/uv/install.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - run: uv sync --locked
+      - run: uv run python check_install.py
+      # Every lab must open without errors while the exercise is still blank.
+      - name: Run the blank labs
+        shell: bash
+        run: |
+          for lab in labs/*.py; do
+            echo "$lab"
+            uv run marimo export html "$lab" -o "$RUNNER_TEMP/lab.html" || exit 1
+          done

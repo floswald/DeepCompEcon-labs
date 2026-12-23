@@ -1,0 +1,23 @@
+[project]
+name = "deepcompecon"
+version = "0.1.0"
+description = "Crash course in deep learning for solving dynamic economic models"
+authors = [
+    { name = "Florian Oswald", email = "florian.oswald@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "marimo>=0.26.1",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "torch>=2.16.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.7,<0.12.0"]
+build-backend = "uv_build"
+
+# Labs run from top to bottom when opened, and rerun whatever a change affects.
+[tool.marimo.runtime]
+auto_instantiate = true
+on_cell_change = "autorun"
