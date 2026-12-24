@@ -1,5 +1,9 @@
 # Deep Learning for Dynamic Economic Models: Labs
 
+[![Windows](https://github.com/floswald/DeepCompEcon-labs/actions/workflows/windows.yml/badge.svg?branch=main)](https://github.com/floswald/DeepCompEcon-labs/actions/workflows/windows.yml)
+[![Mac](https://github.com/floswald/DeepCompEcon-labs/actions/workflows/mac.yml/badge.svg?branch=main)](https://github.com/floswald/DeepCompEcon-labs/actions/workflows/mac.yml)
+[![Linux](https://github.com/floswald/DeepCompEcon-labs/actions/workflows/linux.yml/badge.svg?branch=main)](https://github.com/floswald/DeepCompEcon-labs/actions/workflows/linux.yml)
+
 Florian Oswald
 
 ## Install

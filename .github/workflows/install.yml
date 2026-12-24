@@ -1,15 +1,17 @@
-# The installation, as students do it, on the three systems they use.
+# The installation, as students do it. Called by windows.yml, mac.yml and linux.yml: GitHub makes one
+# badge per workflow, so each system needs its own.
 name: Install
-on: [push, workflow_dispatch]
+on:
+  workflow_call:
+    inputs:
+      os:
+        required: true
+        type: string
 permissions:
   contents: read
 jobs:
   install:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [windows-latest, macos-latest, ubuntu-latest]
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ inputs.os }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
