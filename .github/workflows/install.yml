@@ -27,6 +27,18 @@ jobs:
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - run: uv sync --locked
       - run: uv run python check_install.py
+      - name: Install Julia (Windows)
+        if: runner.os == 'Windows'
+        uses: julia-actions/setup-julia@v2
+        with:
+          version: '1'
+      - name: Install Julia (Mac, Linux)
+        if: runner.os != 'Windows'
+        run: |
+          curl -fsSL https://install.julialang.org | sh -s -- --yes
+          echo "$HOME/.juliaup/bin" >> "$GITHUB_PATH"
+      - run: julia julia/check_install.jl
+      - run: julia julia/example.jl
       # Every lab must open without errors while the exercise is still blank.
       - name: Run the blank labs
         shell: bash

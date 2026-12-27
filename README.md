@@ -6,7 +6,8 @@
 
 Florian Oswald
 
-Everything you need for the course is here: the [syllabus](Syllabus.pdf), the slides and the labs.
+Everything you need for the course is here: the [syllabus](Syllabus.pdf), the slides, the labs, and
+the grid solver of Session 2.
 
 | Session | Slides | Lab |
 |---|---|---|
@@ -21,8 +22,13 @@ repository, if you know git: then you get updates with `git pull`.
 
 ## Install
 
-You do not need Python or a GPU. [uv](https://docs.astral.sh/uv/) installs Python and all packages
-in the right versions.
+**Python** is for the labs: everybody needs it. **Julia** is for the code in the Session 1 slides and
+for the grid solver.
+
+### Python
+
+You do not need an existing Python or a GPU. [uv](https://docs.astral.sh/uv/) installs Python and all
+packages in the right versions.
 
 **Which computers work?** Windows 10 or 11 (Intel or AMD), a Mac with an Apple chip and macOS 14 or
 newer, or Linux. PyTorch no longer supports **Macs with an Intel chip**, and has no version here for
@@ -44,6 +50,25 @@ uv run python check_install.py
 The first command downloads PyTorch. On Linux this is large, because it includes the GPU libraries.
 The second should end with **"You are ready."** If not, send me everything it prints.
 
+### Julia
+
+1. Install Julia.
+   - Windows, in PowerShell: `winget install --name Julia --id 9NJNWW8PVKMN -e -s msstore`
+   - Mac or Linux, in a terminal: `curl -fsSL https://install.julialang.org | sh`
+
+   If this does not work, see [julialang.org/downloads](https://julialang.org/downloads/). If you have
+   Julia already, you need version 1.12 or newer: `juliaup update`.
+2. **Open a new terminal**, so that it finds Julia.
+3. In the folder of the course, run
+
+```bash
+julia julia/check_install.jl
+```
+
+This installs the packages of the solver, and solves a small model. It should end with **"Julia is
+ready."** As an editor, I recommend [VS Code](https://code.visualstudio.com) with the
+[Julia extension](https://www.julia-vscode.org).
+
 ## Open a lab
 
 ```bash
@@ -55,6 +80,17 @@ cell, all cells that depend on it run again, as in Pluto. To stop, press `Ctrl+C
 
 In each lab you write one function, and the lab checks it. The solution is hidden in the lab: try
 first.
+
+## Use the grid solver
+
+`julia/example.jl` solves the economy with four cohorts from the Session 2 slides. It takes about half
+a minute:
+
+```bash
+julia julia/example.jl
+```
+
+Start from this file if you want to change the model. The solver itself is in `julia/src`.
 
 ## If something goes wrong
 
