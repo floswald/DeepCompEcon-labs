@@ -1,10 +1,23 @@
-# Deep Learning for Dynamic Economic Models: Labs
+# Deep Learning for Dynamic Economic Models
 
 [![Windows](https://github.com/floswald/DeepCompEcon-labs/actions/workflows/windows.yml/badge.svg?branch=main)](https://github.com/floswald/DeepCompEcon-labs/actions/workflows/windows.yml)
 [![Mac](https://github.com/floswald/DeepCompEcon-labs/actions/workflows/mac.yml/badge.svg?branch=main)](https://github.com/floswald/DeepCompEcon-labs/actions/workflows/mac.yml)
 [![Linux](https://github.com/floswald/DeepCompEcon-labs/actions/workflows/linux.yml/badge.svg?branch=main)](https://github.com/floswald/DeepCompEcon-labs/actions/workflows/linux.yml)
 
 Florian Oswald
+
+Everything you need for the course is here: the [syllabus](Syllabus.pdf), the slides and the labs.
+
+| Session | Slides | Lab |
+|---|---|---|
+| 1. What Is Deep Learning? | [PDF](slides/session1.pdf) | `labs/lab1_digits.py`, at home before Session 2 |
+| 2. From Grids to Neural Networks | [PDF](slides/session2.pdf) | `labs/lab2_genz.py` |
+| 3. Training Networks to Solve Models | [PDF](slides/session3.pdf) | `labs/lab3_brock_mirman.py` |
+| 4. The Equilibrium Loop | [PDF](slides/session4.pdf) | `labs/lab4_equilibrium_loop.py` |
+| 5. Many Cohorts and Borrowing Constraints | [PDF](slides/session5.pdf) | `labs/lab5_olg.py`, `labs/lab5b_borrowing.py` |
+
+**To download everything,** use the green button *Code*, then *Download ZIP*. Or clone the
+repository, if you know git: then you get updates with `git pull`.
 
 ## Install
 
@@ -20,7 +33,7 @@ newer, or Linux. PyTorch no longer supports **Macs with an Intel chip**, and has
      `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`
    - Mac or Linux, in a terminal: `curl -LsSf https://astral.sh/uv/install.sh | sh`
 2. **Open a new terminal**, so that it finds uv.
-3. Clone this repository, or download it (green button *Code*, then *Download ZIP*) and unpack it.
+3. Clone or download this repository, see above. Unpack the ZIP file.
 4. In the folder of the course, run
 
 ```bash
@@ -40,15 +53,6 @@ uv run marimo edit labs/lab1_digits.py
 The lab opens in your browser. The labs are [marimo](https://marimo.io) notebooks: when you change a
 cell, all cells that depend on it run again, as in Pluto. To stop, press `Ctrl+C` in the terminal.
 
-| Lab | File | When |
-|---|---|---|
-| 1. Digits, from Julia to PyTorch | `labs/lab1_digits.py` | at home, before Session 2 |
-| 2. Fitting functions | `labs/lab2_genz.py` | Session 2 |
-| 3. Deterministic Brock-Mirman | `labs/lab3_brock_mirman.py` | Session 3 |
-| 4. The equilibrium loop | `labs/lab4_equilibrium_loop.py` | Session 4 |
-| 5. OLG with many cohorts | `labs/lab5_olg.py` | Session 5 |
-| 5b. Borrowing constraints | `labs/lab5b_borrowing.py` | Session 5 |
-
 In each lab you write one function, and the lab checks it. The solution is hidden in the lab: try
 first.
 
@@ -59,9 +63,11 @@ first.
   [Visual C++ Redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe), and try again.
 - **"No solution found" or "no wheel" for torch:** your computer is probably one of those that do not
   work, see above.
-- **I updated the labs:** commit your own work first, then `git pull`. If you downloaded the ZIP,
+- **I updated the course files:** commit your own work first, then `git pull`. If you downloaded the ZIP,
   download it again into a new folder.
 
 ## License
 
-[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Parts of the Session 1 slides
+come from Asvin Goel's [machine learning course](https://github.com/rajgoel/course-machine-learning),
+under the [MIT license](LICENSE-Goel.txt).
