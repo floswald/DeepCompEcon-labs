@@ -3,8 +3,11 @@
 VERSION >= v"1.12" || error("Julia $VERSION is too old. Run `juliaup update`, and try again.")
 
 using Pkg
-Pkg.activate(@__DIR__)
-Pkg.instantiate()  # installs the packages of the solver, the first time only
+# Installs the packages, the first time only: for the code of Session 1, then for the solver.
+for folder in (joinpath(@__DIR__, "session1"), @__DIR__)
+    Pkg.activate(folder)
+    Pkg.instantiate()
+end
 
 using OLGGrid
 

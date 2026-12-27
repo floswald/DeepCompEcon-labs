@@ -7,7 +7,7 @@
 Florian Oswald
 
 Everything you need for the course is here: the [syllabus](Syllabus.pdf), the slides, the labs, and
-the grid solver of Session 2.
+the Julia code of Sessions 1 and 2.
 
 | Session | Slides | Lab |
 |---|---|---|
@@ -22,8 +22,8 @@ repository, if you know git: then you get updates with `git pull`.
 
 ## Install
 
-**Python** is for the labs: everybody needs it. **Julia** is for the code in the Session 1 slides and
-for the grid solver.
+**Python** is for the labs: everybody needs it. **Julia** is for the code of Session 1 and
+for the grid solver of Session 2.
 
 ### Python
 
@@ -65,7 +65,7 @@ The second should end with **"You are ready."** If not, send me everything it pr
 julia julia/check_install.jl
 ```
 
-This installs the packages of the solver, and solves a small model. It should end with **"Julia is
+This installs the packages, and solves a small model. It should end with **"Julia is
 ready."** As an editor, I recommend [VS Code](https://code.visualstudio.com) with the
 [Julia extension](https://www.julia-vscode.org).
 
@@ -80,6 +80,16 @@ cell, all cells that depend on it run again, as in Pluto. To stop, press `Ctrl+C
 
 In each lab you write one function, and the lab checks it. The solution is hidden in the lab: try
 first.
+
+## Run the Julia code of Session 1
+
+`julia/session1_digits.jl` has the code from the slides: the digits, gradient descent, automatic
+differentiation and the hidden layer. Open the course folder in VS Code, open the file, and go through
+it with `Shift+Enter`: you see each result. The plots are only in the slides. To run all of it at once:
+
+```bash
+julia julia/session1_digits.jl
+```
 
 ## Use the grid solver
 
